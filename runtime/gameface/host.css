@@ -1,0 +1,8 @@
+/* Browser host styles, distinct from original game themes. */
+html,body,#root{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:#25282a}
+*:has(> [data-testid="mouse-scrollbar"]) [data-testid="scroll-view"]{scrollbar-width:none}
+*:has(> [data-testid="mouse-scrollbar"]) [data-testid="scroll-view"]::-webkit-scrollbar{display:none}
+:where([data-testid="scroll-view"]){overflow-x:hidden}
+:where(body.gameplay #root){user-select:none}
+:where(body.gameplay #root input,body.gameplay #root textarea){user-select:text}

@@ -1,0 +1,15 @@
+/* Gameface traditional layout defaults. Low specificity: authored declarations win. */
+:where(#root, #root *, #root *::before, #root *::after) { box-sizing:border-box; min-width:0; min-height:0; flex-shrink:0; }
+:where(#root div, #root fast-div) { display:flex; flex-direction:column; }
+:where(#root p, #root span) { display:flex; flex-direction:row; margin:0; }
+:where(#root p) { flex-wrap:wrap; }
+:where(#root div, #root fast-div, #root p, #root span, #root a) { position:relative; }
+/* cohinline opts out of traditional flex text layout. Keep paragraph a block. */
+:where(#root p[cohinline]) { display:block; }
+:where(#root p[cohinline] span, #root p[cohinline] b, #root p[cohinline] i, #root p[cohinline] strong, #root p[cohinline] em) { display:inline; position:static; }
+:where(#root p[cohinline] img) { display:inline-block; vertical-align:middle; }
+
+/* Gameface scroll containers do not paint browser/OS scrollbars. The original
+   Ore UI track/thumb is an independent element; keep overflow and wheel input. */
+:where(#root, #root *) { scrollbar-width:none; }
+:where(#root, #root *)::-webkit-scrollbar { display:none; }

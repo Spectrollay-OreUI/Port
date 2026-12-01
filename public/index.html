@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OreUI Port</title>
+<link rel="stylesheet" href="/launcher.css">
+<script src="/resource-config.js"></script>
+<script src="/launcher.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="shell topbar-inner"><a class="brand" href="/" aria-label="OreUI Port"><span class="mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M18 2 33 10.5v15L18 34 3 25.5v-15L18 2Z" stroke="currentColor" stroke-width="2"/><path d="m3 10.5 15 8.5 15-8.5M18 19v15M10.5 6.3l15 8.5v8.8l-7.5 4.3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span>OreUI <strong>Port</strong></span><span class="version">v0.1</span></a><div class="top-actions"><label class="language"><span>语言 / Language</span><select id="lang" aria-label="页面语言"><option value="en_US">English</option></select></label><a href="https://github.com/Spectrollay-OreUI/Port" class="repo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></div></header>
+<main class="shell">
+<section class="hero"><div class="hero-content"><p class="eyebrow"><span class="status-dot" id="statusDot"></span><span id="sourceStatus">检查本地资源…</span></p><h1>探索原版界面<span class="accent">。</span></h1><p class="intro">在浏览器中运行 Minecraft 基岩版的 OreUI。保留原版组件与动画，通过独立兼容运行时提供本地预览。</p><div class="actions"><button class="primary" id="main" disabled>进入主菜单 <span aria-hidden="true">→</span></button><a class="secondary" href="#catalog">浏览全部页面</a></div></div><div class="hero-aside" aria-hidden="true"><div class="cube cube-a"></div><div class="cube cube-b"></div><div class="cube cube-c"></div><div class="wire"></div></div></section>
+<section class="stats" aria-label="资源概况"><div><span>可访问路由</span><strong id="routeCount">—</strong></div><div><span>前端入口</span><strong id="entryCount">—</strong></div><div><span>可选语言</span><strong id="languageCount">—</strong></div><div><span>原版动画</span><strong class="small-value">默认开启</strong></div></section>
+<section class="section"><div class="section-head"><div><p class="eyebrow">QUICK ACCESS</p><h2>快速开始</h2></div></div><div id="quick" class="quick-grid"></div></section>
+<section class="section catalog" id="catalog"><div class="section-head"><div><p class="eyebrow">ROUTE EXPLORER</p><h2>页面浏览</h2><p class="subtle">按入口或路径查找，带参数的路由可以在下方编辑。</p></div><span class="counter" id="resultCount" aria-live="polite"></span></div><div class="filters"><label class="search"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="filter" type="search" placeholder="搜索路由或入口" aria-label="搜索路由"></label><select id="bundle" aria-label="按入口筛选"><option value="">全部入口</option></select><label class="check"><input id="available" type="checkbox" checked> 仅显示可访问</label></div><div class="routes" id="routes" aria-live="polite"><p class="empty">正在读取路由目录…</p></div></section>
+<section class="section custom"><div><p class="eyebrow">CUSTOM ROUTE</p><h2>自定义入口</h2><p class="subtle">选择入口，填写原版路由及参数。</p></div><form id="customForm"><label>入口<select id="entry" required></select></label><label class="route-input">路由<input id="custom" value="/main-menu" placeholder="/main-menu" required></label><button class="primary" type="submit">打开 <span aria-hidden="true">↗</span></button></form></section>
+<section class="section local-panel" id="localPanel" hidden><div class="section-head"><div><h2>本地附加入口</h2><p class="subtle">仅当前本机服务可访问，不属于公开资源目录。</p></div></div><div id="localEntries" class="routes"></div></section>
+<details class="section debug"><summary>开发与调试</summary><p>在原版页面开发者工具中查看 <code>Array.from(oreui.missing)</code>、<code>oreui.log</code>，或使用 <code>oreui.setFacet(name, data)</code> 调整本地状态。</p></details>
+<footer><span>OreUI Port · v0.1</span><p>独立研究与学习项目。本地模拟，不提供游戏运行、真实账号或购买服务。</p></footer>
+</main>
+</body>
+</html>
